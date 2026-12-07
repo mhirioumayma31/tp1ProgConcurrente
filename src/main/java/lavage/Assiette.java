@@ -8,8 +8,9 @@ public class Assiette {
 
 	public Assiette() {
         // Pour que la classe soit "thread safe" :
-		synchronized(this) {
-			numeroAssiette = ++nombreAssiettes;
+		synchronized(Assiette.class) {
+			nombreAssiettes++;
+			numeroAssiette = nombreAssiettes;
 		}
 	}
 
